@@ -1,0 +1,5 @@
+# Preserve the exact bytes of study inputs, exports, and scripts on every platform.
+* -text
+*.pdf binary
+*.png binary
+*.gz binary

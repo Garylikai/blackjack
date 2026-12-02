@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+study_runs/
+slurm-*.out
+
+
+# Generated engineering audit, not a publication result.
+reference_policy_audit.csv

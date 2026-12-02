@@ -1,0 +1,244 @@
+{
+  "figures": {
+    "publication": {
+      "added_action_use.pdf": {
+        "distributed_sha256": "13e2291b6c5c11336c8a4d8934f2207d522cfa6ee32f021d5b1f0202ff257607",
+        "original_sha256": "6787f80d95009cbd9c5da9f2a1a71182868814ec674da7cfdc98e074c81ac1b0"
+      },
+      "capital_gamma.pdf": {
+        "distributed_sha256": "2f20e8b21df642567e243d1ad6001db10173c3fadc3b8518818da98e8bbe7597",
+        "original_sha256": "599fdcbe6c2eb686e801fee7f223ad41d5a5b79776155abb1fd3ba632aec5d4c"
+      },
+      "condition_performance_finite_6deck.pdf": {
+        "distributed_sha256": "94e111e355a0d249b5601e18f3b6a444c4d4b74a61bb6b357cce2ba39fc524a0",
+        "original_sha256": "f06fcbaaf969b7e1ffa0dc2e9ef5a151a39d198b83c2776a8ca41a4ba24d302d"
+      },
+      "condition_performance_infinite.pdf": {
+        "distributed_sha256": "8944b875d425efa9345e236ad15d13e84fdbaa76c610d51fa1282a9550a45b2b",
+        "original_sha256": "9051b3d49b2b1f13b9e71c264256f8b490fc7a6496f9029f3aa86245f66bbc57"
+      },
+      "decision_diagnostics.pdf": {
+        "distributed_sha256": "4edac578d1a5382a58828731e39e110cae400e4b632510836602d7082af74d36",
+        "original_sha256": "abbacf20cf6a06ace23b31044f6819b5a323f50e6b9c622288c97c465bc3a6da"
+      },
+      "learning_curves_finite_6deck.pdf": {
+        "distributed_sha256": "12b11cec45072105306fa18e8a5e1d3a8fda440c7f66b83a562241698884760c",
+        "original_sha256": "ba790a4023876a7f3104e2db3197455fb7e743de27025fb81e67c8e7e9208877"
+      },
+      "learning_curves_infinite.pdf": {
+        "distributed_sha256": "980e954733500d058d0383a372920a242570a3e988b9468203921c9cf2eea81d",
+        "original_sha256": "22b225d64e81c3b99be5679441247d5240986ba0fcd8fcd00a1d08b67a49bb04"
+      },
+      "opening_first_action_gap.pdf": {
+        "distributed_sha256": "d4bc07ae41a76aa7fbb15d47bc7a65a1ff327df16da6494b28c99ca8d0149183",
+        "original_sha256": "6601e2873a3cdd508e51469e5db1c10099af2b51323b52a7cfa2d354824f8bb8"
+      },
+      "running_count_interaction.pdf": {
+        "distributed_sha256": "06cbd6c60c1079742a945f724701268fdcf00dca371ebfb72542ef30d8dc94eb",
+        "original_sha256": "fb2881d9269b734aa879d5b5f9beff2591eeb5b1554ca01e02e2937dbb5d640a"
+      },
+      "running_count_learning_curves.pdf": {
+        "distributed_sha256": "17728e65ed8ccea0968e9fc679fe778b59dfdf22693609e0f35f5b58481daa2a",
+        "original_sha256": "c305672a85b8c63bafbca7fb311f66f509c9631a42653282e0f09c66c70ce226"
+      }
+    },
+    "results": {
+      "added_action_use.pdf": {
+        "distributed_sha256": "13e2291b6c5c11336c8a4d8934f2207d522cfa6ee32f021d5b1f0202ff257607",
+        "original_sha256": "2ef828b12dd9a64f97acc990206b3836c208d83245c55e6f755989db1f5d3197"
+      },
+      "capital_gamma.pdf": {
+        "distributed_sha256": "2f20e8b21df642567e243d1ad6001db10173c3fadc3b8518818da98e8bbe7597",
+        "original_sha256": "1761f770204fe75e6c6bd15fa33139e538aa8daed1355c6aea0a78b9f0c14f0a"
+      },
+      "condition_performance_finite_6deck.pdf": {
+        "distributed_sha256": "94e111e355a0d249b5601e18f3b6a444c4d4b74a61bb6b357cce2ba39fc524a0",
+        "original_sha256": "81dbe8b86cd72421adf4b54b63852934aff7dc93c3735a9dcfaa27a929652f5a"
+      },
+      "condition_performance_infinite.pdf": {
+        "distributed_sha256": "8944b875d425efa9345e236ad15d13e84fdbaa76c610d51fa1282a9550a45b2b",
+        "original_sha256": "3bc98b12face3202e136112ccec96d4d14f10db32d52a9d636af578a951d6174"
+      },
+      "decision_diagnostics.pdf": {
+        "distributed_sha256": "4edac578d1a5382a58828731e39e110cae400e4b632510836602d7082af74d36",
+        "original_sha256": "408c560cc55015e2149600d0b8081cad32da8d8d77efef7ab0c3826f9cb4304a"
+      },
+      "learning_curves_finite_6deck.pdf": {
+        "distributed_sha256": "12b11cec45072105306fa18e8a5e1d3a8fda440c7f66b83a562241698884760c",
+        "original_sha256": "db70e640ac5145b09479d16a26d59020747f92463086d1aef6ebe9228a449d5e"
+      },
+      "learning_curves_infinite.pdf": {
+        "distributed_sha256": "980e954733500d058d0383a372920a242570a3e988b9468203921c9cf2eea81d",
+        "original_sha256": "dca59ba83e16fffee620ead74177da635c32ef924a711aa4cc77739b16ce47e2"
+      },
+      "opening_first_action_gap.pdf": {
+        "distributed_sha256": "d4bc07ae41a76aa7fbb15d47bc7a65a1ff327df16da6494b28c99ca8d0149183",
+        "original_sha256": "7867a1f2d926b502ed626eda13c02dd1075cb990dc68893f2f991f36a0905d7d"
+      },
+      "running_count_interaction.pdf": {
+        "distributed_sha256": "06cbd6c60c1079742a945f724701268fdcf00dca371ebfb72542ef30d8dc94eb",
+        "original_sha256": "269432f0abf46dd26fc639369b047dbf454342e4345c9670d27a4a3e5127ea93"
+      },
+      "running_count_learning_curves.pdf": {
+        "distributed_sha256": "17728e65ed8ccea0968e9fc679fe778b59dfdf22693609e0f35f5b58481daa2a",
+        "original_sha256": "adb2af1a0c70a01cf4c1951dfe594f832632857c5ab69c8e56772a17d6077a89"
+      }
+    }
+  },
+  "files": {
+    "followup/bundle.py": {
+      "distributed_sha256": "2f6db0a0825ffddabd4c99c8e5117510022d8e884276e7eb499ac8b0ef4e2aa5",
+      "executed_sha256": "1ea92634cce75a3c77657a2433cd4cc43acada2c8aee03b254bebf5d2015af8f",
+      "purpose": "Copy return-bundle members with uniform archive metadata.",
+      "restore": [
+        [
+          133,
+          147,
+          ""
+        ],
+        [
+          188,
+          239,
+          "from zipfile import ZIP_DEFLATED, ZipFile\n"
+        ],
+        [
+          352,
+          770,
+          ""
+        ],
+        [
+          1803,
+          1886,
+          "                bundle.write(args.run / \"analysis\" / name, \"followup/\" + name)\n"
+        ],
+        [
+          1935,
+          2094,
+          "                bundle.write(primary / name, \"primary/\" + name)\n            bundle.write(\n                primary / \"analysis/analysis_manifest.json\",\n"
+        ],
+        [
+          2167,
+          2244,
+          "            bundle.write(args.run / \"tasks.json\", \"followup/tasks.json\")\n"
+        ]
+      ]
+    },
+    "scripts/compare_blackjack_runs.py": {
+      "distributed_sha256": "f377ef927767741ad7127ce271febda193326403b9ad80877130314b98bc98f8",
+      "executed_sha256": "a8b573d4e2fb8cadec29f1d4a498bf82611bc02644b4a6d447e822cf7899af77",
+      "purpose": "Omit the date of report creation; comparison criteria are unchanged.",
+      "restore": [
+        [
+          456,
+          456,
+          "from datetime import UTC, datetime\n"
+        ],
+        [
+          9744,
+          10069,
+          ""
+        ],
+        [
+          13900,
+          13900,
+          "              \"created_utc\": datetime.now(UTC).isoformat(),\n"
+        ]
+      ]
+    },
+    "scripts/verify_results.py": {
+      "distributed_sha256": "eb4bc205640b1f3f76b93b300fd9c6b1eda18c930d6a808afbe882fb55e62614",
+      "executed_sha256": "5d406a7915c3139d083400739a73080e0a7fbc372ce9befd2c9a684a9764e1b0",
+      "purpose": "Verify public output formatting separately from the original execution checksums.",
+      "restore": [
+        [
+          3121,
+          4409,
+          ""
+        ],
+        [
+          5050,
+          5087,
+          ""
+        ],
+        [
+          5180,
+          5248,
+          ""
+        ],
+        [
+          5288,
+          5348,
+          "            if file_sha256(path) != expected:\n"
+        ],
+        [
+          5495,
+          5597,
+          "        if path.suffix != \".py\" or file_sha256(path) != annotation[\"published_sha256\"]:\n"
+        ],
+        [
+          5677,
+          5714,
+          "        source = path.read_bytes().decode(\"utf-8\")\n"
+        ]
+      ]
+    },
+    "slurm/submit_blackjack.sh": {
+      "distributed_sha256": "2245f610a3a625988d76d2b8b05d03afdadbd8da9775f7bab33ca93adea19ca5",
+      "executed_sha256": "e6315b26c20acf4629c541e385816ca231c54ec93c56f34c4d9d2b63a7d3889f",
+      "purpose": "Omit submission calendar times from project logs. Job identifiers, limits and dependencies remain recorded.",
+      "restore": [
+        [
+          3014,
+          3150,
+          "  printf '%s array_job=%s offset=%s tasks=%s concurrency=%s partition=%s time=%s mem=%s\\n' \\\n    \"$(date -u +%FT%TZ)\" \"$previous_job\" \"$offset\" \"$chunk_size\" \\\n"
+        ],
+        [
+          3999,
+          4119,
+          "printf '%s final_job=%s dependency=%s partition=%s time=%s mem=%s\\n' \\\n  \"$(date -u +%FT%TZ)\" \"$final_job\" \"$previous_job\" \"$final_partition\" \\\n"
+        ]
+      ]
+    },
+    "src/blackjack_rl/analysis/plots.py": {
+      "distributed_sha256": "5f2d4fa6ec013974d9db46bfa51e24bfc14afa2c255b7838ae0e67ed2de6d5a0",
+      "executed_sha256": "f944f8d9656c40eb67e8a09e7c1e7a0c5e2c9edd9cc74fa23ef9c8ee8d0e1d59",
+      "purpose": "Omit PDF creation and modification dates.",
+      "restore": [
+        [
+          5356,
+          5462,
+          "        metadata={\"Creator\": \"blackjack_rl / \" + FIGURE_STYLE_ID},\n"
+        ]
+      ]
+    },
+    "src/blackjack_rl/experiments/primary.py": {
+      "distributed_sha256": "a326f41a7adf4d3a4d083489bf352ac4bbe7bbd1b40f871b0b01f8f82a784f6d",
+      "executed_sha256": "ab25095114363de85427317c8292b4e5b5255b2a721ccd48fc37e2db60cd851f",
+      "purpose": "Omit the gzip clock and temporary filename when saving fitted tabular data.",
+      "restore": [
+        [
+          165,
+          175,
+          ""
+        ],
+        [
+          10917,
+          11300,
+          "        with gzip.open(temporary, \"wt\", encoding=\"utf-8\") as handle:\n            json.dump(payload, handle, sort_keys=True, allow_nan=False)\n"
+        ]
+      ]
+    },
+    "src/blackjack_rl/experiments/study.py": {
+      "distributed_sha256": "eafaf3b850ee6006ed8a6ec27660c7435377a7e77f6cf347693e8bf10ad650e2",
+      "executed_sha256": "ce1a3bccbc22ac871a90ee4b2a21c5555d46b69956c5b30c25fa012bf7b6452b",
+      "purpose": "Record the interpreter build fingerprint without printing its build date.",
+      "restore": [
+        [
+          8596,
+          8796,
+          "        \"python\": sys.version,\n"
+        ]
+      ]
+    }
+  }
+}

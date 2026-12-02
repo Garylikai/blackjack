@@ -1,0 +1,29 @@
+{
+  "execution_times.csv": {
+    "changed_column": "slurm_job_account",
+    "original_sha256": "c69d7c6482c0216437e262a34ed7404331ecea3389c0abd66136f420a0d9c7b2",
+    "public_sha256": "378a1fbaf6ec9986905c1f18c4f2f93b36bfedbb50f178a67cf79c791fb71865",
+    "rows": 1440
+  },
+  "primary_analysis_manifest.json": {
+    "changed_fields": "Private paths and account labels are omitted. The interpreter build time is replaced by the SHA-256 of the full original build string.",
+    "original_sha256": "368a07cff2fb1cf0065b104ddb6a35a22cef56801dd227cf049c800ae7c60d27",
+    "public_sha256": "796f7d54f038ccd54e9074b4b700dc01145d4f012bc00bb5f32dced2f1732ea5"
+  },
+  "primary_protocol.json": {
+    "changed_fields": "Private paths and account labels are omitted. The interpreter build time is replaced by the SHA-256 of the full original build string.",
+    "original_sha256": "0933c991bf72ff9f00dbb9390a835f307b734a2f9106239d7b787894d3d3eba8",
+    "public_sha256": "f9cc540237bcedcd3b02127fccebd1394694301b6d27abbaa536d39850094e3e"
+  },
+  "primary_repeat.json": {
+    "changed_fields": "Private paths and account labels are omitted. The interpreter build time is replaced by the SHA-256 of the full original build string. The report creation time is omitted.",
+    "original_sha256": "41b6e1a5489b9c101a33a2113f8907f170ec0054324b1f6ea468328e49aad888",
+    "public_sha256": "93b40462d93aede6a85e36ad03497f0cea710547a5893675a224cd33d6aec7a8"
+  },
+  "run_results.csv": {
+    "changed_column": "slurm_job_account",
+    "original_sha256": "3b278157f70e79c6009b26f41df6fb5ce0bb812d982075c85b462fe850980360",
+    "public_sha256": "df818efa379f1b303bec24ab65376fff2c1cbc307705ef0bd375aac4bc44f80f",
+    "rows": 1320
+  }
+}

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or its study results, please cite this software."
+type: software
+title: "Learning to Double and Split in Blackjack: A Comparison of Six Reinforcement Learning Algorithms"
+license: MIT
+repository-code: "https://github.com/Garylikai/blackjack"
+authors:
+  - family-names: Li
+    given-names: Kai
+  - family-names: He
+    given-names: Lichun
+  - family-names: Park
+    given-names: Taejin
+  - family-names: Liu
+    given-names: Jeffrey
+  - family-names: Zhu
+    given-names: Wei
+abstract: >-
+  Code, protocols, and data for a comparison of six reinforcement learning algorithms in blackjack. The study measures how much each fitted policy gains from adding Double and Split, using basic strategy as the reference under independent card draws and a persistent six-deck shoe. Experiments vary the training budget, split-hand information, count feature, and selected exploration settings. The repository includes decision diagnostics, an exact opening benchmark, seed-level results, publication figures, and numerical repeat-comparison reports for both experiment workflows.
+keywords:
+  - blackjack
+  - reinforcement learning
+  - action spaces
+  - policy evaluation
+  - Monte Carlo simulation

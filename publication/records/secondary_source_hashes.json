@@ -1,0 +1,24 @@
+{
+  "additional_source_hashes": {
+    "followup/__init__.py": "5ebfb28c8abd15b928240eec24a5bba640a711eeadfee4efc23c2d62c4c4c8b9",
+    "followup/__main__.py": "fa75c6c1512e268fe4949aa3877c995cca1e20ac06ea18b33f661712cb076c27",
+    "followup/analysis.py": "daf3f91c1985b19d4a49ad89e9988f0b910fe3793a9e90ac52e4e14d9139147b",
+    "followup/bundle.py": "1ea92634cce75a3c77657a2433cd4cc43acada2c8aee03b254bebf5d2015af8f",
+    "followup/design.py": "04f68e6c7f449356ea47591308aceaf1077f5870facf300bc17e9f774bdab5ed",
+    "followup/figures.py": "b7be81fd59208489b006dc80d65fe3ea8823db49284b1d8ba3cbd02be74fd2a2",
+    "followup/job.slurm": "0813bec00bb1f25a3e5648350bb3b897891c3c769e1d65f935993748f996ac80",
+    "followup/neural.py": "f3e77013877058024cf728a0f622d0acd3ebab7665028df390254d775151de72",
+    "followup/observations.py": "e6263e9e284bbfeb08c944fd8fa5d50a5d4a836fb43965471dbca78d104358d0",
+    "followup/outputs.py": "17f9930083a1c565f4481e091c1cb67cc5ad0a93de60a2f1082334c46d91e81f",
+    "followup/preflight.py": "c307c22c5a18181349da7a8975223f07de864ac342889fc1405582c73930d3a2",
+    "followup/reference.py": "8543c48134eac9af12cd654e4186700b1640a440d3d94eacc1de241960bfee90",
+    "followup/storage.py": "021ca310d66228a738c92c292a74477b8e5b2f93ebd1a8e2aadcc52b521f99cc",
+    "followup/submit.sh": "c5d1bf279c0597295bdc0c480a7746c5704a783dc38bc2331267a2628559dd1d",
+    "followup/tabular.py": "b6cfe26766e1884d6d0daced850b26779d5b530216232c46458941ce5ac7fd37",
+    "followup/test_followup.py": "421bb39c6583faf416975e9d706948cf6ce856b6353a21d4dbf1e25cb5fefc16",
+    "followup/workers.py": "0699e1bea8ba2497230661aaa33d62fdbac2e2b32223b514cf913ace7eb74c64",
+    "scripts/compare_blackjack_runs.py": "a8b573d4e2fb8cadec29f1d4a498bf82611bc02644b4a6d447e822cf7899af77",
+    "scripts/verify_results.py": "5d406a7915c3139d083400739a73080e0a7fbc372ce9befd2c9a684a9764e1b0"
+  },
+  "plan": "b1946511bd5a3b6c7acdb09bd3ce48ee7dfedc42784bc55674897edd11fdd55e"
+}

@@ -1,0 +1,706 @@
+{
+  "files": {
+    "src/blackjack_rl/agents/deep.py": {
+      "published_sha256": "34e042167540ec4e6ac2031f68bd14bf725ca38b51e2b59a2a86aa7fe9e9ee99",
+      "restore_executed_text": [
+        {
+          "end": 1151,
+          "start": 1058,
+          "text": "PPO_ROLLOUT_SIZE = 1_600  # Player decisions per PPO rollout, as specified in the manuscript.\n"
+        },
+        {
+          "end": 1661,
+          "start": 1589,
+          "text": "    \"\"\"Use one CPU thread and reject known nondeterministic Torch operations.\n"
+        },
+        {
+          "end": 1906,
+          "start": 1662,
+          "text": "    These are process-wide PyTorch settings. Seeds control random draws, while\n    deterministic operations control how those draws and inputs are processed.\n    Identical results are still not promised across software or hardware changes.\n"
+        },
+        {
+          "end": 3178,
+          "start": 3079,
+          "text": "        observation = encode_snapshot(snapshot, observe_count=self.observe_count)  # O_t.\n"
+        },
+        {
+          "end": 7828,
+          "start": 7605,
+          "text": "            # This runs after the preceding rollout's optimizer update. PPO\n            # checkpoints can exceed a planned 10,000-decision point by at\n            # most one 1,600-decision rollout. Both counts are checked.\n"
+        },
+        {
+          "end": 8241,
+          "start": 8166,
+          "text": "            # Flush the terminal node after the final optimizer update.\n"
+        },
+        {
+          "end": 9503,
+          "start": 9455,
+          "text": "    gamma: float = 1.0,  # Discount gamma, fixed to one in the manuscript.\n"
+        },
+        {
+          "end": 15249,
+          "start": 15201,
+          "text": "    gamma: float = 1.0,  # Discount gamma, fixed to one in the manuscript.\n"
+        },
+        {
+          "end": 16742,
+          "start": 16652,
+          "text": "    model = MaskablePPO(  # SB3 stores pi(a|O;theta) and critic v(O;psi).\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/agents/masked_dqn.py": {
+      "published_sha256": "4c89f9af672d56a32be58d006e85f057d4e27958865bc1633464fb7223ac8d91",
+      "restore_executed_text": [
+        {
+          "end": 281,
+          "start": 129,
+          "text": "schedule, target-network updates, and all ordinary DQN defaults. This subclass\nchanges only the three places required by state-dependent legal actions:\n"
+        },
+        {
+          "end": 550,
+          "start": 475,
+          "text": "Raffin, under the MIT license. The upstream notice is retained in LICENSE.\n"
+        },
+        {
+          "end": 9911,
+          "start": 9760,
+          "text": "                    target_q_values = (  # Y_t: reward plus the masked target-network successor value.\n"
+        },
+        {
+          "end": 10242,
+          "start": 10135,
+          "text": "                current_q_values = self.q_net(replay_data.observations)  # Q(O,a;theta).\n"
+        },
+        {
+          "end": 10635,
+          "start": 10507,
+          "text": "                loss = F.smooth_l1_loss(  # $\\mathcal{L}(\\theta)$: Huber loss between $Q(O,a;\\theta)$ and $Y_t$.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/agents/tabular.py": {
+      "published_sha256": "cf8f9d1676c63065e3d3cfa8623cb7676ac2f0a96e2d1e89bbfae6c8ef4e9d0d",
+      "restore_executed_text": [
+        {
+          "end": 67,
+          "start": 0,
+          "text": "\"\"\"Four in-house tabular agents under the common study objective.\n"
+        },
+        {
+          "end": 272,
+          "start": 68,
+          "text": "All methods observe the same ten base features, with an optional eleventh\npublic count feature in the finite-shoe extension, select only legal actions,\nuse gamma=1, and receive the same reward stream:\n"
+        },
+        {
+          "end": 355,
+          "start": 273,
+          "text": "    R_{t+1} = 0 before settlement;\n    R_T = the round-level total net payout.\n"
+        },
+        {
+          "end": 514,
+          "start": 356,
+          "text": "Final tabular evaluation maximizes over legal entries with at least one value\nupdate; observations without such an entry use the recorded threshold fallback.\n"
+        },
+        {
+          "end": 656,
+          "start": 519,
+          "text": "# The Python q tables implement the manuscript estimate Q(O, a), not q_pi.\n# cumulative_weights implements C(O, a) in weighted off-policy MC.\n"
+        },
+        {
+          "end": 10550,
+          "start": 10387,
+          "text": "    gamma: float = 1.0,  # Discount $\\gamma$; distinct from the primary statistic $\\varGamma$.\n    epsilon: float = 0.1,  # Exploration epsilon.\n"
+        },
+        {
+          "end": 11409,
+          "start": 11306,
+          "text": "    q: dict[State, np.ndarray] = defaultdict(lambda: np.zeros(N_ACTIONS, dtype=float))  # Q(O,a).\n"
+        },
+        {
+          "end": 11568,
+          "start": 11472,
+          "text": "    visit_counts: dict[StateAction, int] = defaultdict(int)  # N(O,a): value-update count.\n"
+        },
+        {
+          "end": 12622,
+          "start": 12541,
+          "text": "        returns = [0.0] * len(trajectory)  # G_t for each decision t.\n"
+        },
+        {
+          "end": 15432,
+          "start": 15269,
+          "text": "    gamma: float = 1.0,  # Discount $\\gamma$; distinct from the primary statistic $\\varGamma$.\n    epsilon: float = 0.1,  # Exploration epsilon.\n"
+        },
+        {
+          "end": 16420,
+          "start": 16135,
+          "text": "    q: dict[State, np.ndarray] = defaultdict(lambda: np.zeros(N_ACTIONS, dtype=float))  # Q(O,a).\n    cumulative_weights: dict[StateAction, float] = defaultdict(float)  # C(O,a).\n    visit_counts: dict[StateAction, int] = defaultdict(int)  # N(O,a): value-update count.\n"
+        },
+        {
+          "end": 17656,
+          "start": 17481,
+          "text": "        importance_weight = 1.0  # W: cumulative importance-sampling weight.\n        return_value = 0.0  # G_t: return from the current trajectory decision.\n"
+        },
+        {
+          "end": 21510,
+          "start": 21311,
+          "text": "    q: dict[State, np.ndarray] = defaultdict(lambda: np.zeros(N_ACTIONS, dtype=float))  # Q(O,a).\n    visit_counts: dict[StateAction, int] = defaultdict(int)  # N(O,a): value-update count.\n"
+        },
+        {
+          "end": 22851,
+          "start": 22690,
+          "text": "            target = reward  # R_{t+1}, plus the SARSA or Q-learning successor value below.\n"
+        },
+        {
+          "end": 26439,
+          "start": 26226,
+          "text": "    gamma: float = 1.0,  # Discount $\\gamma$; distinct from the primary statistic $\\varGamma$.\n    alpha: float = 0.1,  # TD step size alpha.\n    epsilon: float = 0.1,  # Exploration epsilon.\n"
+        },
+        {
+          "end": 27714,
+          "start": 27501,
+          "text": "    gamma: float = 1.0,  # Discount $\\gamma$; distinct from the primary statistic $\\varGamma$.\n    alpha: float = 0.1,  # TD step size alpha.\n    epsilon: float = 0.1,  # Exploration epsilon.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/analysis/plots.py": {
+      "published_sha256": "f944f8d9656c40eb67e8a09e7c1e7a0c5e2c9edd9cc74fa23ef9c8ee8d0e1d59",
+      "restore_executed_text": [
+        {
+          "end": 69,
+          "start": 0,
+          "text": "\"\"\"Publication figures from verified seed summaries, without changing the data.\n"
+        },
+        {
+          "end": 283,
+          "start": 70,
+          "text": "Design inspiration: figures4papers' minimalist axes, consistent typography and\nsemantic colors. This is an independent Matplotlib implementation; no upstream\ncode, assets, or extra plotting dependency is bundled.\n"
+        },
+        {
+          "end": 2028,
+          "start": 1813,
+          "text": "# amsmath's variant capitals are italic. Mathtext does not recognize these\n# commands, and even \\mathit{\\Gamma} keeps the Greek capital upright. The\n# Unicode mathematical italic characters render with Matplotlib's bundled\n# STIX glyphs; they preserve the manuscript's symbols without requiring TeX.\n"
+        },
+        {
+          "end": 6695,
+          "start": 6614,
+          "text": "        # Student-t limits are displayed as computed, even if outside [0, 1].\n"
+        },
+        {
+          "end": 8472,
+          "start": 8362,
+          "text": "                # J-hat_{f,d,c,s}, averaged over s. This figure shows means only.\n"
+        },
+        {
+          "end": 14660,
+          "start": 14586,
+          "text": "    # D-hat_c^round = sum_k D_{c,k} / n_round,c; finite-shoe current-round scope.\n"
+        },
+        {
+          "end": 16686,
+          "start": 16525,
+          "text": "    # Set shared limits only after both panels are drawn. Setting them for the\n    # first panel disables autoscaling for the second and can clip its intervals.\n"
+        },
+        {
+          "end": 17740,
+          "start": 17681,
+          "text": "    # g-bar_c = sum_o p_c(o) g_c(o): exact opening gap per dealt round.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/analysis/study.py": {
+      "published_sha256": "f9d0aea6cd10195faa252728dfe3f5048e49e6dd2fd7905275bfa80b6fc477bc",
+      "restore_executed_text": [
+        {
+          "end": 3402,
+          "start": 3331,
+          "text": "    \"\"\"Form discrete-payoff means exactly before calculating signed contrasts.\n"
+        },
+        {
+          "end": 3555,
+          "start": 3403,
+          "text": "    Formal exports contain total_net_return, an exact half-unit payoff total,\n    and eval_episodes. Decimal mean-only fixtures are also supported.\n"
+        },
+        {
+          "end": 4035,
+          "start": 3878,
+          "text": "        estimated_mean_return = Fraction(row[\"total_net_return\"]) / int(count)  # $\\widehat{J}_{f,d,c,s}$; exact arithmetic for a simulated estimate.\n"
+        },
+        {
+          "end": 7066,
+          "start": 6689,
+          "text": "                estimated_delta_learner = learner_c3 - learner_c1  # $\\widehat{\\varDelta}_L(f,d,s)$.\n                estimated_delta_basic = basic_c3 - basic_c1  # $\\widehat{\\varDelta}_B(d,s)$.\n                estimated_capital_gamma = capital_gamma(estimated_delta_learner, estimated_delta_basic)  # $\\widehat{\\varGamma}_{f,d,s}$.\n"
+        },
+        {
+          "end": 9910,
+          "start": 9600,
+          "text": "                    estimated_delta_learner = learner_upper - learner_lower  # $\\widehat{\\varDelta}_L$ for the named action-step contrast.\n                    estimated_delta_basic = basic_upper - basic_lower  # $\\widehat{\\varDelta}_B$ for the named action-step contrast.\n"
+        },
+        {
+          "end": 11096,
+          "start": 10939,
+          "text": "    # Scaling leaves the randomization test unchanged, and avoids an absolute\n    # tolerance changing the p-value when the same data use different units.\n"
+        },
+        {
+          "end": 12309,
+          "start": 12226,
+          "text": "        # Keep the exact sign-based tests, but do not invent a t-test p-value.\n"
+        },
+        {
+          "end": 16245,
+          "start": 16083,
+          "text": "            # Keep the prespecified family size when a t test is undefined.\n            # A placeholder p=1 participates in adjustment but is exported as NA.\n"
+        },
+        {
+          "end": 16682,
+          "start": 16599,
+          "text": "    r\"\"\"Return $\\widehat{I}_{f,s} = \\widehat{\\varDelta}_L^{\\mathrm{count}}(f,s) - \\widehat{\\varDelta}_L^{\\mathrm{base}}(f,s)$.\"\"\"\n"
+        },
+        {
+          "end": 18163,
+          "start": 18025,
+          "text": "            estimated_count_interaction = estimated_delta_learner_count - estimated_delta_learner_base  # $\\widehat{I}_{f,s}$.\n"
+        },
+        {
+          "end": 20120,
+          "start": 19997,
+          "text": "        checkpoint_mean_return = _number(row, \"independent_eval_mean_return\")  # Checkpoint J-hat.\n"
+        },
+        {
+          "end": 23689,
+          "start": 23478,
+          "text": "        episodes = _count(row, \"diagnostic_episodes\", positive=True)  # n_round,c.\n        decisions = _count(row, \"diagnostic_decisions\", positive=True)  # n_decision,c.\n"
+        },
+        {
+          "end": 37950,
+          "start": 37847,
+          "text": "    estimated_capital_gamma_by_seed = capital_gamma_rows(results)  # $\\widehat{\\varGamma}_{f,d,s}$.\n"
+        },
+        {
+          "end": 38544,
+          "start": 38443,
+          "text": "    estimated_count_interaction_by_seed = count_interaction_rows(results)  # $\\widehat{I}_{f,s}$.\n"
+        },
+        {
+          "end": 41503,
+          "start": 41423,
+          "text": "        # CSV names are stable; hats distinguish finite-simulation estimates.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/diagnostics/decisions.py": {
+      "published_sha256": "32f8106f86d4f79d8c4b4e14ac1a22c7edabeec9119d7f8e9fdd090bbf321873",
+      "restore_executed_text": [
+        {
+          "end": 67,
+          "start": 0,
+          "text": "\"\"\"Paired decision-payoff diagnostics relative to basic strategy.\n"
+        },
+        {
+          "end": 297,
+          "start": 68,
+          "text": "This module deliberately distinguishes policy disagreement from regret. Basic\nstrategy is a strong reference policy, but it is not treated as an exact oracle.\nFor every state visited by a learned policy, the diagnostic estimates\n"
+        },
+        {
+          "end": 329,
+          "start": 298,
+          "text": "    E[D_{c,k} | X_k] = q_basic(X_k, a_basic) - q_basic(X_k, a_learned),\n"
+        },
+        {
+          "end": 648,
+          "start": 330,
+          "text": "where both branches take the indicated first action and then follow the matched\nbasic strategy until the current round ends. The two counterfactual branches\nstart from deep copies of the same engine state and therefore use common random\nnumbers.\n"
+        },
+        {
+          "end": 970,
+          "start": 649,
+          "text": "For the infinite-deck engine, summing the decision-level terms gives an\nepisodic performance-difference decomposition in expectation. For the finite\nshoe, the calculation conditions on the current hidden shoe and covers only the\ncurrent round. It does not assign effects caused by different card depletion in\nlater rounds.\n"
+        },
+        {
+          "end": 2958,
+          "start": 2889,
+          "text": "    \"\"\"Recalculate exported diagnostic statistics from their sufficient sums.\n"
+        },
+        {
+          "end": 3196,
+          "start": 2959,
+          "text": "    This is an artifact-integrity check, not an additional statistical test.\n    Inference still uses independent training seeds rather than state visits.\n    Task metadata and the prescribed episode count are checked by the runner.\n"
+        },
+        {
+          "end": 7861,
+          "start": 7796,
+          "text": "    difference_sum = math.fsum(differences)  # sum_k D_{c,k}.\n"
+        },
+        {
+          "end": 11809,
+          "start": 11736,
+          "text": "    \"\"\"Return two branch payoffs and D_{c,k} = reference minus learned.\n"
+        },
+        {
+          "end": 12036,
+          "start": 11883,
+          "text": "    realization can be negative even when the reference choice is best in\n    expectation. Matching card draws changes variance, not the definition.\n"
+        },
+        {
+          "end": 12232,
+          "start": 12094,
+          "text": "        # The two branches are identical. Returning exact zero avoids unnecessary\n        # simulation noise and reduces diagnostic cost.\n"
+        },
+        {
+          "end": 12437,
+          "start": 12349,
+          "text": "    learned_value = _rollout_first_action_then_reference(  # G^B_{c,k}(a_{L,c,k}).\n"
+        },
+        {
+          "end": 12677,
+          "start": 12587,
+          "text": "    reference_value = _rollout_first_action_then_reference(  # G^B_{c,k}(a_{B,c,k}).\n"
+        },
+        {
+          "end": 12901,
+          "start": 12831,
+          "text": "    paired_difference = reference_value - learned_value  # D_{c,k}.\n"
+        },
+        {
+          "end": 14100,
+          "start": 13901,
+          "text": "    # D_{c,k}: paired branch payoff difference, basic action minus learned action.\n    difference_sum = 0.0  # sum_k D_{c,k}.\n    difference_square_sum = 0.0  # sum_k D_{c,k}^2, descriptive only.\n"
+        },
+        {
+          "end": 21777,
+          "start": 21669,
+          "text": "        # D-hat_c^decision uses all player decisions, including agreements.\n"
+        },
+        {
+          "end": 22009,
+          "start": 21901,
+          "text": "        # D-hat_c^round includes dealt rounds with no player decision.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/diagnostics/opening.py": {
+      "published_sha256": "76a9d13ee58fcd35fd29d2e93d84a0a70b2defd39ecdeda3431ef7cee917f6ae",
+      "restore_executed_text": [
+        {
+          "end": 1657,
+          "start": 1508,
+          "text": "    opening_first_action_gap_per_round = Fraction(0)  # g-bar_c = sum_o p_c(o) g_c(o).\n    decision_mass = Fraction(0)  # sum_o p_c(o).\n"
+        },
+        {
+          "end": 2586,
+          "start": 2484,
+          "text": "            value_map = {  # q_c^*(o,a): exact action values under optimal continuation.\n"
+        },
+        {
+          "end": 3272,
+          "start": 3193,
+          "text": "            # g_c(o): exact best action value minus the learned first-action value.\n"
+        },
+        {
+          "end": 3599,
+          "start": 3429,
+          "text": "            weight = Fraction(row[\"initial_deal_probability_fraction\"])  # p_c(o).\n            # g-bar_c = sum_o p_c(o) * g_c(o); zero for auto-resolved deals.\n"
+        },
+        {
+          "end": 6623,
+          "start": 6465,
+          "text": "    A correct row count alone cannot detect duplicated states or an incorrect\n    payoff sign. All state probabilities and gaps are checked as fractions.\n"
+        },
+        {
+          "end": 7102,
+          "start": 6977,
+          "text": "    gap_per_round = Fraction(0)  # g-bar_c = sum_o p_c(o) g_c(o).\n    decision_mass = Fraction(0)  # sum_o p_c(o).\n"
+        },
+        {
+          "end": 7621,
+          "start": 7537,
+          "text": "        }  # q_c^*(o,a), with exact optimal continuation after the first action.\n"
+        },
+        {
+          "end": 7894,
+          "start": 7738,
+          "text": "        weight = Fraction(oracle[\"initial_deal_probability_fraction\"])  # p_c(o).\n        gap = max(values.values()) - values[action]  # g_c(o).\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/engine/actions/split.py": {
+      "published_sha256": "41f27bb4098b80c2e859ccb876b5cec9879c0989e4b1fcb82fd2f45005f9f68c",
+      "restore_executed_text": [
+        {
+          "end": 979,
+          "start": 798,
+          "text": "    # max_splits caps the TOTAL number of splits in a round. Since each split adds\n    # exactly one hand, the round holds (splits + 1) hands; allow another split only\n    # while the current hand count leaves room for one more.\n"
+        },
+        {
+          "end": 2658,
+          "start": 2431,
+          "text": "        # Split aces normally receive one card each and stand. If resplitting\n        # aces is enabled and another split is legal, keep the new pair of aces\n        # active so the player can choose whether to split it again.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/engine/base.py": {
+      "published_sha256": "c3f7f83d3a434f0cc6c7cec1738e3c5c92395b2efccf6eb1f34a981f6588cb9a",
+      "restore_executed_text": [
+        {
+          "end": 1361,
+          "start": 1123,
+          "text": "    # Without a dealer peek, charge at most one original wager across hands\n    # that lose to a dealer natural. Return added double/split wagers on those\n    # hands. Bets already lost by busting remain lost. Ignored with peeking.\n"
+        },
+        {
+          "end": 2706,
+          "start": 2570,
+          "text": "        # Used only by deterministic tests / scripted scenarios.\n        # Normal random play uses draw_rank() from rng.\n"
+        },
+        {
+          "end": 4701,
+          "start": 4542,
+          "text": "        The deterministic arguments are intentionally optional so the same engine\n        can support both normal random play and unit-test scenarios.\n"
+        },
+        {
+          "end": 5840,
+          "start": 5674,
+          "text": "        # When insurance is enabled and the dealer shows an ace, allow that\n        # decision before resolving either natural, even in a game without\n        # a dealer peek.\n"
+        },
+        {
+          "end": 12141,
+          "start": 11954,
+          "text": "        # A two-card 21 the dealer never had to hit on is a natural. In normal\n        # peek games this is already resolved at the deal; this matters mainly\n        # for games without a dealer peek.\n"
+        },
+        {
+          "end": 13517,
+          "start": 13185,
+          "text": "        # Original-bets-only: against a dealer natural, the player risks only one\n        # original wager on hands still standing. Split/double additions are returned.\n        # Bust losses keep their own result. The combined dealer-natural\n        # loss is charged to the first affected hand so per-hand payouts still sum\n        # to the correct total.\n"
+        },
+        {
+          "end": 15612,
+          "start": 15469,
+          "text": "            # Late surrender is conditional on the dealer not having a\n            # natural. Without a prior peek, settle that condition now.\n"
+        },
+        {
+          "end": 18895,
+          "start": 18737,
+          "text": "        # While the round is live, only the dealer's upcard is known. The hole card\n        # and full dealer total are revealed only once the round is over.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/engine/finite_shoe.py": {
+      "published_sha256": "dc4525a55d9675cf175ceb463184a7d00d5e38c216c03de0a9b96ffb8d1ab947",
+      "restore_executed_text": [
+        {
+          "end": 359,
+          "start": 213,
+          "text": "    The base engine models an infinite deck: every card is drawn uniformly at\n    random with replacement, so card composition never changes.\n"
+        },
+        {
+          "end": 518,
+          "start": 360,
+          "text": "    This subclass builds a real shoe of num_decks standard 52-card decks and\n    deals from it without replacement, so cards deplete as they would at a table.\n"
+        },
+        {
+          "end": 731,
+          "start": 519,
+          "text": "    Gameplay settlement is inherited from BlackjackEngine. The subclass also\n    tracks publicly exposed cards, reveals the hole card at round settlement,\n    and exports shoe and count information in snapshots.\n"
+        },
+        {
+          "end": 1047,
+          "start": 732,
+          "text": "    The shoe is reshuffled at the start of a round once the cut card is reached\n    by penetration, or whenever too few cards remain to safely deal a round.\n"
+        },
+        {
+          "end": 1265,
+          "start": 1093,
+          "text": "    # A heavily split, multi-hit round can consume many cards. Keep this many\n    # in the shoe as a floor so a normal round does not run dry mid-hand.\n"
+        },
+        {
+          "end": 1493,
+          "start": 1289,
+          "text": "    # Five prespecified bins for the public Hi-Lo running count. The learner\n    # never observes the hidden dealer card. All six algorithms receive this\n    # same five-level variable in the running-count extension.\n"
+        },
+        {
+          "end": 4808,
+          "start": 4569,
+          "text": "        The shoe is reshuffled when cards_remaining() is strictly below this\n        threshold. For example, with one deck and 75% penetration, this returns\n        14, meaning the shoe is reshuffled once 13 or fewer cards remain.\n"
+        },
+        {
+          "end": 5217,
+          "start": 4986,
+          "text": "        The shoe is reshuffled when cards_remaining() is strictly below this\n        value. This combines the cut-card penetration rule with the fixed safety\n        margin used to avoid running out of cards in a long split/multi-hit round.\n"
+        },
+        {
+          "end": 5764,
+          "start": 5678,
+          "text": "        # Deterministic tests / scripted scenarios should take priority over\n        # the physical shoe.\n"
+        },
+        {
+          "end": 6300,
+          "start": 6144,
+          "text": "            # The fourth card drawn by BlackjackEngine.new_round is the dealer\n            # hole card. It joins the public count only when the round ends.\n"
+        },
+        {
+          "end": 6777,
+          "start": 6588,
+          "text": "        # For reproducibility, resetting the seed should also rebuild and\n        # reshuffle the shoe, not merely reseed the random generator and keep the\n        # current partially depleted shoe.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/env.py": {
+      "published_sha256": "1e9200ae3a98c2d1655f901298e30adbfb8d28ec85da9f59316a31d8f757e21a",
+      "restore_executed_text": [
+        {
+          "end": 357,
+          "start": 174,
+          "text": "Rules determine which outputs are legal at each decision. Rewards are zero at\nall intermediate decisions and equal the round-level total net payout on the\nsingle terminal transition.\n"
+        },
+        {
+          "end": 1371,
+          "start": 1283,
+          "text": "State = tuple[int, ...]  # Discrete encoding of observation O_t, not full state X_t.\n"
+        },
+        {
+          "end": 2057,
+          "start": 1965,
+          "text": "    values = [  # Neural encoding of O_t = phi_0(X_t), or phi_1(X_t) with the count.\n"
+        },
+        {
+          "end": 5155,
+          "start": 4953,
+          "text": "    This is the key property that lets masked DQN retain SB3's ordinary replay\n    buffer: the legality flags required for the next-state Bellman maximum are\n    already stored inside each observation.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/experiments/evaluation.py": {
+      "published_sha256": "bce4669a926650617a4980a2973a3382b27575269ef4b9aa6bc319d8543c1590",
+      "restore_executed_text": [
+        {
+          "end": 7245,
+          "start": 7174,
+          "text": "    \"\"\"Recalculate evaluation rates from integer counts before artifact reuse.\n"
+        },
+        {
+          "end": 7483,
+          "start": 7246,
+          "text": "    The same checks apply to final evaluations and the prefixed curve metrics.\n    A zero decision count is valid when all evaluated rounds resolve on the\n    initial deal. Rates conditional on zero legal opportunities must be null.\n"
+        },
+        {
+          "end": 13134,
+          "start": 13014,
+          "text": "            action_id = int(policy.choose(engine, snapshot, rng))  # A_t selected under the fitted policy.\n"
+        },
+        {
+          "end": 14906,
+          "start": 14794,
+          "text": "    mean_return = float(values.mean())  # J-hat_{f,d,c,s} = sum_i R_{f,d,c,s,i} / m.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/experiments/primary.py": {
+      "published_sha256": "ab25095114363de85427317c8292b4e5b5255b2a721ccd48fc37e2db60cd851f",
+      "restore_executed_text": [
+        {
+          "end": 15250,
+          "start": 15098,
+          "text": "        # Curves are evaluated online. Only the final fitted model is retained,\n        # which avoids thousands of unused intermediate model archives.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/experiments/reference.py": {
+      "published_sha256": "84a5f0b02aaccc19e6e9a5f41a229177892961134e39de8edb1e41f257302ce9",
+      "restore_executed_text": [
+        {
+          "end": 306,
+          "start": 76,
+          "text": "S17 means the dealer stands on soft 17. DAS means double after split is allowed.\nThe random legal reference is implemented by RandomLegalPolicyAdapter in the\nevaluation module, so reference actions have one shared implementation.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/experiments/seeding.py": {
+      "published_sha256": "a114f387e11485648bb6ba77892d96949f34b447f8c2f3f82c503b3e1f7576a6",
+      "restore_executed_text": [
+        {
+          "end": 431,
+          "start": 62,
+          "text": "Every stochastic component derives its seed from the public run seed and a\ndescriptive stream name. This avoids unexplained arithmetic offsets and gives\ncard dealing, algorithm randomness, evaluation, and diagnostics separate\npseudorandom sequences. Reusing the seeds reproduces their random draws in a\nfixed software environment; complete training repeatability also depends on\nnumerical operations and hardware.\n"
+        },
+        {
+          "end": 1079,
+          "start": 848,
+          "text": "    Python's randomized ``hash`` is deliberately not used because it changes\n    between interpreter processes. SHA-256 gives the same result on every\n    platform. The optional index is useful for checkpoint-specific streams.\n"
+        },
+        {
+          "end": 1792,
+          "start": 1625,
+          "text": "    # Several libraries accept [0, 2**32 - 1). Map the single excluded value\n    # to zero without affecting any other derived seed.\n"
+        },
+        {
+          "end": 2190,
+          "start": 2041,
+          "text": "    Repeated requests are allowed and represent deliberate stream sharing.\n    Distinct requests must not map to the same 32-bit component seed.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/experiments/study.py": {
+      "published_sha256": "ce1a3bccbc22ac871a90ee4b2a21c5555d46b69956c5b30c25fa012bf7b6452b",
+      "restore_executed_text": [
+        {
+          "end": 5832,
+          "start": 5765,
+          "text": "    \"\"\"Hash the executed package and its matching, complete source checkout.\n"
+        },
+        {
+          "end": 6061,
+          "start": 5833,
+          "text": "    Non-editable installations must be invoked from the checkout or one of\n    its subdirectories. Canonical keys remain the same for either install\n    method. An installed wheel cannot borrow hashes from different source.\n"
+        },
+        {
+          "end": 14254,
+          "start": 14111,
+          "text": "        # Preserve the original preparation provenance. Each task separately\n        # records the host and software that actually execute it.\n"
+        },
+        {
+          "end": 18656,
+          "start": 18480,
+          "text": "    \"\"\"Check the frozen setup without training, recalculating exact values,\n    or reading fitted models and completed-task diagnostics.\n"
+        },
+        {
+          "end": 20891,
+          "start": 20737,
+          "text": "        # A filename alone does not establish successful completion. Validate\n        # its model and diagnostic sidecars before skipping a resumed task.\n"
+        },
+        {
+          "end": 26831,
+          "start": 26528,
+          "text": "            # A two-card hand permits at most 20 decisions: every card has\n            # value at least one, and a 22nd card must bust the hand. There\n            # are at most max_splits + 1 final hands and max_splits split\n            # decisions. This is a conservative bound, not a training target.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/validation/opening_oracle.py": {
+      "published_sha256": "a37dba2630e496ab3a9454f49f49089f1fab24fc4f758aa04e9488dcd748a769",
+      "restore_executed_text": [
+        {
+          "end": 447,
+          "start": 74,
+          "text": "The Bellman calculation is independent of the simulator's transition code. It\nsupports C1, C2, and C3 under the formal S17, dealer-peek, double-after-split,\nno-resplit-aces, and three-split-limit rules. The resulting tables benchmark a\nlearned policy's first action only. All later actions use an exact optimal\ncontinuation, so the reported gap is not whole-policy regret.\n"
+        }
+      ]
+    },
+    "src/blackjack_rl/validation/oracle.py": {
+      "published_sha256": "680b700f0ea7f59142c4ce0a2c5046ec9332dc1cce87b6b8f098e4bd3e42be23",
+      "restore_executed_text": [
+        {
+          "end": 62,
+          "start": 0,
+          "text": "\"\"\"Exact infinite-deck oracle for non-pair hit, stand, and double decisions.\n"
+        },
+        {
+          "end": 449,
+          "start": 63,
+          "text": "The calculation is independent of the simulation engine. It conditions on the\ndealer not having a natural after a peek under an Ace or ten upcard. Split is\nexcluded because a finite resplit limit makes the global multi-hand recursion a\ndifferent problem. The validator therefore checks every non-pair initial hand\nin C1 and every non-pair hit/stand/double decision in C2 and C3.\n"
+        }
+      ]
+    }
+  },
+  "offset_unit": "Unicode code points in the published UTF-8 source.",
+  "purpose": "Verify execution identity of the annotated Python source."
+}
