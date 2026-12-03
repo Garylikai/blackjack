@@ -73,7 +73,7 @@ Each section lists the paths in the distributed checkout. In a Git clone, `git l
 </details>
 
 <details>
-<summary>publication (111 files)</summary>
+<summary>publication (112 files)</summary>
 
 - `publication/DATA_INDEX.md`
 - `publication/DISPLAY_SOURCES.md`
@@ -163,6 +163,7 @@ Each section lists the paths in the distributed checkout. In a Git clone, `git l
 - `publication/figures/running_count_learning_curves.pdf`
 - `publication/figures/running_count_learning_curves.png`
 - `publication/make_conceptual_figure.py`
+- `publication/print_figures.py`
 - `publication/records/followup_complete.json`
 - `publication/records/followup_tasks.json`
 - `publication/records/output_source_changes.json`

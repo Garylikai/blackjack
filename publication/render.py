@@ -16,11 +16,11 @@ from blackjack_rl.analysis.plots import (
     AGENT_LABELS,
     DECK_LABELS,
     PUBLICATION_STYLE,
-    make_all_figures,
 )
 from followup.figures import draw, save
 from publication.display_data import AGENTS, DECKS, build, rows
 from publication.make_conceptual_figure import make_conceptual_figure
+from publication.print_figures import draw_primary, plot_long_learning_curves
 
 HERE = Path(__file__).resolve().parent
 
@@ -158,7 +158,7 @@ def comparison_plots(tables, figures):
 
 def build_figures(primary, secondary, tables, figures):
     figures.mkdir(parents=True, exist_ok=True)
-    make_all_figures(table_dir=primary, figure_dir=figures)
+    draw_primary(primary, figures)
     # Stage the two input tables beside the figures in a temporary directory.
     with tempfile.TemporaryDirectory() as work:
         directory = Path(work)
@@ -169,9 +169,10 @@ def build_figures(primary, secondary, tables, figures):
             for field in ("mean", "ci95_low", "ci95_high"):
                 r[field] = float(r[field])
         draw(summary, directory)
-        for stem in ("budget_effect", "observation_controls", "long_learning_curves"):
+        for stem in ("budget_effect", "observation_controls"):
             for ext in (".pdf", ".png"):
                 shutil.copyfile(directory / (stem + ext), figures / (stem + ext))
+    plot_long_learning_curves(secondary, figures)
     comparison_plots(tables, figures)
     make_conceptual_figure(figures)
 

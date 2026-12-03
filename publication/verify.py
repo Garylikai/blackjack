@@ -86,7 +86,7 @@ def check_execution_sources(root, primary, secondary, plan):
 
 
 def check_primary_figures(root, primary):
-    """Check the unchanged PNGs and link the public PDFs to the original run records."""
+    """Check the distributed primary figures against both recorded analysis manifests."""
     receipt = load("output_source_changes.json")["figures"]
     frozen = json.loads(
         (root / "results/provenance/analysis_manifest.json").read_text(encoding="utf-8")
@@ -98,20 +98,26 @@ def check_primary_figures(root, primary):
             if k.startswith("analysis/figures/")
         }
         pdf_names = {name for name in expected if name.endswith(".pdf")}
+        png_names = {Path(name).with_suffix(".png").name for name in pdf_names}
+        changed = receipt[group]
+        recorded_names = set(expected) if group == "publication" else pdf_names
         require(
-            len(pdf_names) == 10 and set(receipt[group]) == pdf_names,
+            len(pdf_names) == 10
+            and set(expected) == pdf_names | png_names
+            and set(changed) == recorded_names,
             f"Primary figure inventory differs: {group}",
         )
         for name, original in expected.items():
             path = root / group / "figures" / name
-            if name in pdf_names:
-                pair = receipt[group][name]
+            distributed = original
+            if name in changed:
+                pair = changed[name]
                 require(
                     pair["original_sha256"] == original,
                     f"Original figure differs: {group}/{name}",
                 )
-                original = pair["distributed_sha256"]
-            require(digest(path) == original, f"Public figure differs: {group}/{name}")
+                distributed = pair["distributed_sha256"]
+            require(digest(path) == distributed, f"Public figure differs: {group}/{name}")
 
 
 def secondary_task_keys(rows):

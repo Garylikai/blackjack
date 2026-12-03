@@ -1,6 +1,6 @@
 # Publication figures
 
-For the full article and supplement, including the five additional empirical displays and the conceptual diagram, use the [display source map](../publication/DISPLAY_SOURCES.md) and [rendering commands](../publication/README.md). The commands below concern the ten primary displays.
+The [publication renderer](../publication/README.md) produces all 16 figures at the dimensions used in the article and supplement. The [display source map](../publication/DISPLAY_SOURCES.md) links each figure to its numerical sources. The commands below reproduce the ten figures in the frozen primary analysis.
 
 
 `blackjack-analyze --run-dir study_runs/formal` produces all ten figures from the verified seed summaries. The plotting code is `src/blackjack_rl/analysis/plots.py`. There is no manual transcription of data, new experiment, or plotting dependency beyond pinned Matplotlib.
@@ -17,7 +17,7 @@ The completed primary figures are included in [results/figures/](../results/figu
 
 ## Style and scientific meaning
 
-The journal-width canvases are 7.4 inches wide. DejaVu Sans is bundled with Matplotlib, with its bundled STIX mathematical italic glyphs for the variant Greek capitals. Rendering does not require a system font or a LaTeX installation. Each figure is saved as a vector PDF with embedded TrueType fonts and a 600-dpi PNG on a white background. The canvas dimensions are fixed instead of being changed by tight cropping. Use the PDF in the manuscript whenever possible.
+The frozen primary figures use 7.4-inch-wide canvases. DejaVu Sans is bundled with Matplotlib, with its bundled STIX mathematical italic glyphs for the variant Greek capitals. Rendering does not require a system font or a LaTeX installation. Each figure is saved as a vector PDF with embedded TrueType fonts and a 600-dpi PNG on a white background. The canvas dimensions are fixed instead of being changed by tight cropping. The [publication figures](../publication/figures/) provide the PDFs used in the manuscript and supplement.
 
 Blue, red, and green consistently identify C1, C2, and C3 in the learning curves and opening panels. Final-return comparisons use blue for the learner and gray for basic strategy, with an explicit legend. Line styles distinguish the three conditions in grayscale. Count comparisons use solid lines for base observations and dashed lines for count observations; color identifies C1 or C3. Action-use bars add hatch patterns. Legends sit outside dense panels. Descriptive comparisons label the learner and basic strategy explicitly.
 

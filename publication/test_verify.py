@@ -8,7 +8,13 @@ import shutil
 
 import pytest
 
-from .verify import HERE, check_execution_sources, load, secondary_task_keys
+from .verify import (
+    HERE,
+    check_execution_sources,
+    check_primary_figures,
+    load,
+    secondary_task_keys,
+)
 
 
 @pytest.fixture
@@ -31,6 +37,13 @@ def checkout(tmp_path):
 
 def test_archived_execution_sources(checkout):
     assert check_execution_sources(*checkout) == 56
+
+
+def test_revised_png_is_linked_to_its_original_analysis_hash():
+    manifest = load("primary_analysis_manifest.json")
+    manifest["sha256"]["analysis/figures/capital_gamma.png"] = "0" * 64
+    with pytest.raises(ValueError, match=r"Original figure differs: publication/capital_gamma\.png"):
+        check_primary_figures(HERE.parent, manifest)
 
 
 @pytest.mark.parametrize(
