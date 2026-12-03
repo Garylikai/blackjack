@@ -3,9 +3,6 @@ MIT License
 Copyright (c) 2026 Kai Li, Lichun He, Taejin Park, Jeffrey Liu, and Wei Zhu
 Copyright (c) 2019 Antonin Raffin
 
-Portions of src/blackjack_rl/agents/masked_dqn.py are adapted from
-Stable-Baselines3 DQN, which is distributed under the same MIT license.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

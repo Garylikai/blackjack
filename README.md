@@ -1,10 +1,10 @@
 # Blackjack
 
-**A reproducible comparison of six reinforcement learning algorithms in blackjack.**
+Official code and data for the manuscript *Learning to Double and Split in Blackjack: A Comparison of Six Reinforcement Learning Algorithms*.
 
 This project examines whether six reinforcement learning algorithms gain as much from adding Double and Split as blackjack basic strategy does. It contains the simulator, both experiment workflows, seed-level data, analysis, figures, and the records of two complete repeat comparisons.
 
-[GitHub repository](https://github.com/Garylikai/blackjack) · **Python 3.12.9 or later in the 3.12 series · [MIT license](LICENSE).**
+**Python 3.12.9 or later in the 3.12 series** · [MIT license](LICENSE) · [Citation](CITATION.cff)
 
 ## Results and data
 
@@ -200,4 +200,8 @@ The [primary repeat](publication/records/primary_repeat.json) matched the 1,320 
 
 ## License and citation
 
-The software uses the [MIT license](LICENSE). Citation metadata are provided in [CITATION.cff](CITATION.cff). The license also retains the upstream notice for the adapted Stable-Baselines3 DQN implementation.
+The software uses the [MIT license](LICENSE). Portions of the [masked DQN implementation](src/blackjack_rl/agents/masked_dqn.py) are adapted from Stable-Baselines3 DQN, which uses the same license. The license file includes both the study authors' copyright notice and the upstream notice for Antonin Raffin (2019). Citation metadata are provided in [CITATION.cff](CITATION.cff).
+
+## Contact
+
+For questions about reproducing the results, contact [Kai Li](mailto:kai.li@stonybrook.edu).
