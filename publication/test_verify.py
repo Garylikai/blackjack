@@ -173,7 +173,7 @@ def test_fitted_table_has_no_gzip_time_or_temporary_filename(tmp_path, monkeypat
 def test_documented_action_steps_cover_both_source_tables():
     guide = (HERE / "DISPLAY_SOURCES.md").read_text(encoding="utf-8")
     table = guide.split("| Supplementary table |", 1)[1].split("| Figure |", 1)[0]
-    row, = (line for line in table.splitlines() if line.startswith("| S3 |"))
+    row, = (line for line in table.splitlines() if line.startswith("| S7 |"))
     documented = set(re.findall(r"`(C[123]_minus_C[123])`", row))
     for name in ("action_step_by_seed.csv", "action_step_summary.csv"):
         assert name in row

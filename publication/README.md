@@ -1,6 +1,6 @@
 # Reproduce the numerical results and figures
 
-Start with the [display source map](DISPLAY_SOURCES.md) to find a table or figure by its number. The [CSV inventory](DATA_INDEX.md) gives row counts for all 59 data files. The fit, the seed and the evaluation policy matter: the longer-budget checkpoints have 2,000 evaluation rounds per fit, whereas final evaluations have 20,000. The final return comparisons use the 20,000-round evaluations. The learning curves in Supplementary Figure S7 use the separate 2,000-round checkpoint evaluations. All reported times come from the first execution of each experiment.
+Start with the [display source map](DISPLAY_SOURCES.md) to find a table or figure by its number. The [CSV inventory](DATA_INDEX.md) gives row counts for all 59 data files. The fit, the seed and the evaluation policy matter: the longer-budget checkpoints have 2,000 evaluation rounds per fit, whereas final evaluations have 20,000. The final return comparisons use the 20,000-round evaluations. The learning curves in Supplementary Figure S8 use the separate 2,000-round checkpoint evaluations. All reported times come from the first execution of each experiment.
 
 | Directory | Contents |
 | --- | --- |
@@ -23,7 +23,7 @@ After installing the project, run the following command from the repository root
 python -m publication.render --output study_runs/redrawn
 ```
 
-The files in [figures](figures/) use the layouts printed in the manuscript and supplement. Main Figures 1–4 and supplementary Figures S1–S7 use revised panel dimensions or label spacing. The [plotting code](print_figures.py) draws them from the archived seed summaries. The original primary analysis layouts are available in the [frozen reference figures](../results/figures/).
+The files in [figures](figures/) use the layouts printed in the manuscript and supplement. Main Figures 1–4 and supplementary Figures S1–S5, S7, and S8 use revised panel dimensions or label spacing. The [plotting code](print_figures.py) draws them from the archived seed summaries. The original primary analysis layouts are available in the [frozen reference figures](../results/figures/).
 
 For a byte-for-byte redraw of the distributed figures, we used Matplotlib 3.10.8, NumPy 2.3.5 and fontTools 4.61.1. The project installation pins Matplotlib and NumPy. To match the PDF font encoding, run `python -m pip install "fonttools==4.61.1"` in the rendering environment before running the command above.
 

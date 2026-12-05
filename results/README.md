@@ -19,7 +19,7 @@ All 12 estimates are positive. For each of the three tests (one-sample $t$, exac
 
 With the base observation, first-visit MC had the highest mean final C3 return among the six learners in both dealing models. All six running-count interaction estimates were negative. PPO's negative interaction was supported by the Holm-adjusted $t$ and sign-flip tests, but not by the adjusted sign test. The remaining five interactions were not significant under any of these adjusted tests. This result concerns the change from C1 to C3 under a fixed training budget. It does not establish that a running count is unhelpful for all policies or budgets.
 
-In this frozen reference execution, the recorded task durations sum to 21.62 hours, including 17.97 hours of training. In the primary execution used for Supplementary Table S9, the corresponding totals are 22.14 and 18.34 hours. Each total adds times across tasks. Parallel elapsed time, queueing, preparation and finalization have a different scope. [Frozen reference runtimes](tables/runtime_summary.csv) · [Runtimes for Table S9](../publication/data/primary/runtime_summary.csv)
+In this frozen reference execution, the recorded task durations sum to 21.62 hours, including 17.97 hours of training. In the primary execution used for Supplementary Table S16, the corresponding totals are 22.14 and 18.34 hours. Each total adds times across tasks. Parallel elapsed time, queueing, preparation and finalization have a different scope. [Frozen reference runtimes](tables/runtime_summary.csv) · [Runtimes for Table S16](../publication/data/primary/runtime_summary.csv)
 
 ## Coverage
 
